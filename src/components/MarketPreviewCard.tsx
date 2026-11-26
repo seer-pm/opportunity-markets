@@ -19,7 +19,11 @@ export interface MarketPreviewCardProps {
 
 const PREVIEW_OUTCOME_CAP = 3;
 
-function getBestOddsOutcome(market: Market): {
+/**
+ * Pools whose liquidity was removed have no odds; rank them by their last price
+ * (the "N%+" cap they show), like the market page's outcome list.
+ */
+function getBestOddsOutcome(market: Market, oddsCaps?: (number | null)[]): {
   label: string | null;
   displayPrice: string | null;
   percent: number | null;
@@ -39,10 +43,13 @@ function getBestOddsOutcome(market: Market): {
     return { index: i, label, percent: Number.isFinite(percent) ? percent : 0 };
   });
 
+  const rankValue = (o: { index: number; percent: number }) =>
+    o.percent || oddsCaps?.[o.index] || 0;
+
   let leadingIndex = 0;
-  let leadingOdds = Number(odds[0] ?? 0);
-  for (let i = 1; i < odds.length; i++) {
-    const value = Number(odds[i] ?? 0);
+  let leadingOdds = outcomes.length > 0 ? rankValue(outcomes[0]) : 0;
+  for (let i = 1; i < outcomes.length; i++) {
+    const value = rankValue(outcomes[i]);
     if (value > leadingOdds) {
       leadingOdds = value;
       leadingIndex = i;
@@ -56,7 +63,7 @@ function getBestOddsOutcome(market: Market): {
       ? formatOddsPercent(leadingPercent)
       : null;
 
-  const ranked = [...outcomes].sort((a, b) => b.percent - a.percent);
+  const ranked = [...outcomes].sort((a, b) => rankValue(b) - rankValue(a));
 
   return {
     label,
@@ -80,14 +87,14 @@ export const MarketPreviewCard: React.FC<MarketPreviewCardProps> = ({
   market,
   cascadeIndex = 0,
 }) => {
+  const { data: oddsCaps } = useOddsCaps(market);
   const {
     label: leadingLabel,
     displayPrice,
     leadingIndex,
     outcomes,
     ranked,
-  } = getBestOddsOutcome(market);
-  const { data: oddsCaps } = useOddsCaps(market);
+  } = getBestOddsOutcome(market, oddsCaps);
   const leadingCap = oddsCaps?.[leadingIndex];
 
   const isClosed = getMarketStatus(market) === MarketStatus.CLOSED;
