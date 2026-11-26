@@ -12,7 +12,8 @@ if (!walletConnectProjectId) {
   );
 }
 const getTransport = (chain: Chain, customRpc?: string) => {
-  const publicRpc = chain.rpcUrls.public?.http[0];
+  // viem chains no longer define `rpcUrls.public`; `default` is the public RPC.
+  const publicRpc = chain.rpcUrls.default.http[0];
 
   if (customRpc && publicRpc) {
     return fallback([http(customRpc), http(publicRpc)]);
