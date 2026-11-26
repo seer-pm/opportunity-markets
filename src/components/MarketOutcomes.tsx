@@ -258,10 +258,14 @@ export const MarketOutcomes: React.FC<MarketOutcomesProps> = ({
   const ranked = React.useMemo(
     () =>
       [...outcomes]
-        // Outcomes without a price (NaN) sink to the bottom.
-        .sort((a, b) => (b.odds || 0) - (a.odds || 0))
+        // Pools whose liquidity was removed have no odds; rank them by their last
+        // price (the "N%+" cap they show). Outcomes with neither sink to the bottom.
+        .sort(
+          (a, b) =>
+            (b.odds || oddsCaps?.[b.index] || 0) - (a.odds || oddsCaps?.[a.index] || 0)
+        )
         .map((outcome, rankIdx) => ({ ...outcome, rank: rankIdx + 1 })),
-    [outcomes]
+    [outcomes, oddsCaps]
   );
 
   const { address: account } = useAccount();
