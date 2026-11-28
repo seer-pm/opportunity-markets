@@ -156,7 +156,8 @@ export const MarketPage: React.FC = () => {
       label: null,
       value: (
         <a
-          href={`https://app.seer.pm/markets/${market.chainId}/${market.url}`}
+          // New markets have no slug until Seer's API assigns one; the address also works.
+          href={`https://app.seer.pm/markets/${market.chainId}/${market.url || market.id}`}
           target="_blank"
           rel="noreferrer"
           className="text-muted hover:text-paper hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-up"
