@@ -131,8 +131,10 @@ export const Home: React.FC = () => {
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper/85 sm:text-lg">
               Seer is picking the design for its six interfaces in Part II of
               the rebrand contest, a new name for Risk Pricing, and the name of
-              its AI job board. Past markets, like the first rebrand round and
-              Devcon merch, are in the archive.
+              its AI job board. Traders also pick the Grand Prix winner and the
+              finalists of the Thélyson Prize, a literary prize for books written
+              by AI. Past markets, like the first rebrand round and Devcon merch,
+              are in the archive.
             </p>
           </div>
 

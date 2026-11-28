@@ -1,5 +1,6 @@
 import { CHAIN_IDS } from '@seer-pm/sdk';
 import type { Address } from 'viem';
+import { THELYSON_BOOK_OUTCOMES } from './thelyson';
 
 export const DEFAULT_MARKET_CHAIN_ID = CHAIN_IDS.gnosis;
 
@@ -36,6 +37,8 @@ export type MarketOverride = {
    */
   carouselInclude?: string[];
   carouselExclude?: string[];
+  /** Carousel heading; defaults to "Designs". */
+  carouselTitle?: string;
   /** Force white slide frame (dark logos the detector misses). */
   carouselLightBg?: string[];
   /** Never apply white slide frame (false positives). */
@@ -210,6 +213,20 @@ export const MARKET_OVERRIDES: Record<string, MarketOverride> = {
       { marketId: '0x711566561716288e86F5245b5c457CCbF8f89615', otherIndex: null },
     ],
     finalOtherLabel: 'None of the listed names',
+  },
+  '0x721D26f77e9d0Cc25B540af979C5e8e0A8f2B96a': {
+    title: 'Thélyson Prize Grand Prix',
+    description:
+      'Thélyson is a literary prize where every book is written by an AI. This market is used to choose which of the 198 submitted books wins the Grand Prix.\n\nEvery submitted book is listed as an outcome. Traders buy shares in the book they believe will win. The top ten or so books by price become the finalists, and the highest-ranked one wins the Grand Prix.\n\nThe Grand Prix is $5,000, and every gift from patrons is added to it. Human jurors then read the finalists to the end and award the Special Mention, $1,000, to their favorite.',
+    detailsMarket: 'thelyson-prize',
+    details: THELYSON_BOOK_OUTCOMES,
+    carouselTitle: 'Books',
+    chainedMarkets: [
+      { marketId: '0x721D26f77e9d0Cc25B540af979C5e8e0A8f2B96a', otherIndex: 66 },
+      { marketId: '0x42E05A352BA4f0A9C1a28d449E17844c97257B23', otherIndex: 66 },
+      { marketId: '0x3b31FD716d7149E3D2040E920836EC08Aa8cC719', otherIndex: null },
+    ],
+    finalOtherLabel: 'None of the listed books',
   },
 };
 

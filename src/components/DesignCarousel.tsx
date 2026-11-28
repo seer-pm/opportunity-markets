@@ -8,6 +8,7 @@ import {
   type CarouselSlide,
   type SubmissionAssets,
 } from '../config/submissions';
+import { getMarketOverride } from '../config/market';
 import { imageNeedsLightBackground } from '../utils/imageNeedsLightBackground';
 import SubmissionLightbox from './SubmissionLightbox';
 
@@ -293,7 +294,7 @@ export function DesignCarousel({
               : 'font-display text-base font-semibold text-paper sm:text-xl'
           }
         >
-          Designs
+          {getMarketOverride(market.id)?.carouselTitle ?? 'Designs'}
         </h2>
         <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
           {slides.length} {slides.length === 1 ? 'image' : 'images'}
