@@ -21,7 +21,7 @@
   "dependencies": {
     "@seer-pm/discussions": "^0.0.7",
     "@seer-pm/react": "^0.0.18",
-    "@seer-pm/sdk": "^0.0.20",
+    "@seer-pm/sdk": "^0.0.21",
     "@tanstack/react-query": "^5.90.21",
     "@wagmi/core": "^3.4.0",
     "buffer": "^6.0.3",

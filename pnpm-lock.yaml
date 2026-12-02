@@ -171,10 +171,10 @@ importers:
         version: 0.0.7(@tanstack/react-query@5.90.21(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(viem@2.47.1(typescript@5.9.3))(wagmi@3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3)))
       '@seer-pm/react':
         specifier: ^0.0.18
-        version: 0.0.18(2a814b134573ca0ea6ec79e7bdf09481)
+        version: 0.0.18(7e70429002705284590b3b6356b5fd54)
       '@seer-pm/sdk':
-        specifier: ^0.0.20
-        version: 0.0.20(@wagmi/core@3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3)))(hardhat@2.29.1(supports-color@8.1.1)(typescript@5.9.3))(viem@2.47.1(typescript@5.9.3))(wagmi@3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3)))
+        specifier: ^0.0.21
+        version: 0.0.21(@wagmi/core@3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3)))(hardhat@2.29.1(supports-color@8.1.1)(typescript@5.9.3))(viem@2.47.1(typescript@5.9.3))(wagmi@3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3)))
       '@tanstack/react-query':
         specifier: ^5.90.21
         version: 5.90.21(react@18.3.1)
@@ -1004,8 +1004,8 @@ packages:
       viem: '>=2.0.0'
       wagmi: '>=2.0.0'
 
-  '@seer-pm/lens@1.5.1':
-    resolution: {integrity: sha512-xkpobHEuEhL08eti/KgImd/XXOUEte38kEhoDg0niNf+RnO8cRLfzscyPnupY7h4KRayO/IWMGTvJXnJq5rfWQ==}
+  '@seer-pm/lens@1.6.0':
+    resolution: {integrity: sha512-nyFDW49K9PmcQ50vUUVr4nk2d69NNC/CELi8yjplExuOa2x5OQbb2d7/n7eDkytWU2deJmvfJSTf0169izFZIA==}
     peerDependencies:
       viem: ^2.0.0
     peerDependenciesMeta:
@@ -1023,8 +1023,8 @@ packages:
       viem: '>=2.0.0'
       wagmi: '>=2.0.0'
 
-  '@seer-pm/sdk@0.0.20':
-    resolution: {integrity: sha512-mbrWPHpyp7zmNVEIwomQZ8fBQ9Z+Wv83DworYyXnOHooUVElpDbNtC4bDV0Y32jybbJrlTZkTGzW+eSj8+NfFQ==}
+  '@seer-pm/sdk@0.0.21':
+    resolution: {integrity: sha512-py0tsPR9S9mxFkHqcinYxhvEOnqgVSqimgYZt2i4CYSdM9qiRhO+cMsfKNcX67/iXR4X2wDybA6bioPyoAgogA==}
     engines: {node: '>=18'}
     peerDependencies:
       '@wagmi/core': '>=2.0.0'
@@ -3644,22 +3644,22 @@ snapshots:
       viem: 2.47.1(typescript@5.9.3)
       wagmi: 3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3))
 
-  '@seer-pm/lens@1.5.1(viem@2.47.1(typescript@5.9.3))':
+  '@seer-pm/lens@1.6.0(viem@2.47.1(typescript@5.9.3))':
     optionalDependencies:
       viem: 2.47.1(typescript@5.9.3)
 
-  '@seer-pm/react@0.0.18(2a814b134573ca0ea6ec79e7bdf09481)':
+  '@seer-pm/react@0.0.18(7e70429002705284590b3b6356b5fd54)':
     dependencies:
-      '@seer-pm/sdk': 0.0.20(@wagmi/core@3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3)))(hardhat@2.29.1(supports-color@8.1.1)(typescript@5.9.3))(viem@2.47.1(typescript@5.9.3))(wagmi@3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3)))
+      '@seer-pm/sdk': 0.0.21(@wagmi/core@3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3)))(hardhat@2.29.1(supports-color@8.1.1)(typescript@5.9.3))(viem@2.47.1(typescript@5.9.3))(wagmi@3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3)))
       '@tanstack/react-query': 5.90.21(react@18.3.1)
       '@wagmi/core': 3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3))
       react: 18.3.1
       viem: 2.47.1(typescript@5.9.3)
       wagmi: 3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3))
 
-  '@seer-pm/sdk@0.0.20(@wagmi/core@3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3)))(hardhat@2.29.1(supports-color@8.1.1)(typescript@5.9.3))(viem@2.47.1(typescript@5.9.3))(wagmi@3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3)))':
+  '@seer-pm/sdk@0.0.21(@wagmi/core@3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3)))(hardhat@2.29.1(supports-color@8.1.1)(typescript@5.9.3))(viem@2.47.1(typescript@5.9.3))(wagmi@3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3)))':
     dependencies:
-      '@seer-pm/lens': 1.5.1(viem@2.47.1(typescript@5.9.3))
+      '@seer-pm/lens': 1.6.0(viem@2.47.1(typescript@5.9.3))
       '@uniswap/v3-sdk': 3.29.1(hardhat@2.29.1(supports-color@8.1.1)(typescript@5.9.3))
       '@wagmi/core': 3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3))
       graphql: 16.11.0
