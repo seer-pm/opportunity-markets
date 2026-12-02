@@ -240,6 +240,7 @@ export const MarketPage: React.FC = () => {
           </section>
 
           <DesignCarousel
+            key={`${market.chainId}-${market.id.toLowerCase()}`}
             market={market}
             variant="detail"
             selectedOutcomeIndex={selectedOutcomeIndex}

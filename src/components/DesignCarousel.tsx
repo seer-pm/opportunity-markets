@@ -9,6 +9,7 @@ import {
   type SubmissionAssets,
 } from '../config/submissions';
 import { getMarketOverride } from '../config/market';
+import { useOddsCaps } from '../hooks/useOddsCaps';
 import { imageNeedsLightBackground } from '../utils/imageNeedsLightBackground';
 import SubmissionLightbox from './SubmissionLightbox';
 
@@ -22,6 +23,27 @@ export type DesignCarouselProps = {
   readonly selectedOutcomeIndex?: number;
   readonly className?: string;
 };
+
+/** How long the carousel waits for the last prices before a provisional draw. */
+const DRAW_WAIT_MS = 5000;
+
+/**
+ * Random order of outcome indexes where each position is drawn in proportion
+ * to the outcome's odds among those not drawn yet, so the first slide is
+ * outcome i with probability odds[i] / sum(odds). Outcomes without odds come
+ * last, in random order.
+ */
+function drawOutcomeOrder(weights: number[]): number[] {
+  // Efraimidis–Spirakis: sorting by u^(1/w) descending is a sequence of
+  // weighted draws without replacement.
+  const keys = weights.map((w) =>
+    w > 0 ? Math.log(Math.random()) / w : -Infinity
+  );
+  const tiebreak = weights.map(() => Math.random());
+  return weights
+    .map((_, i) => i)
+    .sort((a, b) => keys[b] - keys[a] || tiebreak[b] - tiebreak[a]);
+}
 
 function ChevronLeft() {
   return (
@@ -199,10 +221,52 @@ export function DesignCarousel({
   selectedOutcomeIndex,
   className = '',
 }: DesignCarouselProps) {
-  const slides = React.useMemo(
-    () => getMarketCarouselSlides(market),
-    [market]
-  );
+  const {
+    data: oddsCaps,
+    isSuccess: oddsCapsLoaded,
+    isError: oddsCapsFailed,
+  } = useOddsCaps(market);
+  const [waited, setWaited] = React.useState(false);
+  React.useEffect(() => {
+    const timer = setTimeout(() => setWaited(true), DRAW_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  // Drawn once per visit, so a price refresh does not reshuffle the carousel.
+  // The draw is final once both the odds and the last prices have loaded.
+  // Until then, if the last prices fail or take too long, or the market came
+  // without odds, a provisional draw uses what there is and is redone once
+  // when both load. Callers key this by market, so it starts over on another
+  // market.
+  const [draw, setDraw] = React.useState<{
+    order: number[];
+    final: boolean;
+  } | null>(null);
+  const ready = oddsCapsLoaded && (market.odds?.length ?? 0) > 0;
+  const settled = oddsCapsLoaded || oddsCapsFailed || waited;
+  React.useEffect(() => {
+    if (draw?.final) return;
+    if (!ready && (draw || !settled)) return;
+    setDraw({
+      order: drawOutcomeOrder(
+        (market.wrappedTokens ?? []).map(
+          (_, i) => Number(market.odds?.[i]) || oddsCaps?.[i] || 0
+        )
+      ),
+      final: ready,
+    });
+  }, [draw, ready, settled, market.wrappedTokens, market.odds, oddsCaps]);
+
+  const slides = React.useMemo(() => {
+    // Nothing until the draw, so the fixed order never shows or gets browsed.
+    if (!draw) return [];
+    const all = getMarketCarouselSlides(market);
+    const position = new Map(draw.order.map((outcome, i) => [outcome, i]));
+    return all.sort(
+      (a, b) =>
+        (position.get(a.outcomeIndex) ?? Infinity) -
+        (position.get(b.outcomeIndex) ?? Infinity)
+    );
+  }, [market, draw]);
 
   // Outcomes with submitted text, in carousel order, browsable in the modal.
   const entries = React.useMemo(() => {
@@ -216,23 +280,27 @@ export function DesignCarousel({
     }
     return list;
   }, [slides, market.id]);
-  const [openEntry, setOpenEntry] = React.useState<number | null>(null);
-  const current = openEntry != null ? entries[openEntry] : undefined;
+  // The open entry is kept by outcome, so a redraw that reorders the entries
+  // keeps showing the same submission.
+  const [openOutcome, setOpenOutcome] = React.useState<number | null>(null);
+  const openEntry = entries.findIndex((e) => e.outcomeIndex === openOutcome);
+  const current = openEntry >= 0 ? entries[openEntry] : undefined;
 
   // Select the outcome; when the entry has submitted text, also open it.
   const onSelect = onSelectOutcome
     ? (slide: CarouselSlide) => {
         onSelectOutcome(slide.outcomeIndex);
-        const i = entries.findIndex((e) => e.outcomeIndex === slide.outcomeIndex);
-        if (i >= 0) setOpenEntry(i);
+        if (entries.some((e) => e.outcomeIndex === slide.outcomeIndex)) {
+          setOpenOutcome(slide.outcomeIndex);
+        }
       }
     : undefined;
 
   const browse = (step: -1 | 1) => {
-    if (openEntry == null) return;
-    const next = (openEntry + step + entries.length) % entries.length;
-    setOpenEntry(next);
-    onSelectOutcome?.(entries[next].outcomeIndex);
+    if (openEntry < 0) return;
+    const next = entries[(openEntry + step + entries.length) % entries.length];
+    setOpenOutcome(next.outcomeIndex);
+    onSelectOutcome?.(next.outcomeIndex);
   };
 
   const scrollerRef = React.useRef<HTMLUListElement>(null);
@@ -374,8 +442,8 @@ export function DesignCarousel({
         detail={current?.assets.detail}
         onPrev={entries.length > 1 ? () => browse(-1) : undefined}
         onNext={entries.length > 1 ? () => browse(1) : undefined}
-        position={openEntry != null ? `${openEntry + 1} / ${entries.length}` : undefined}
-        onClose={() => setOpenEntry(null)}
+        position={openEntry >= 0 ? `${openEntry + 1} / ${entries.length}` : undefined}
+        onClose={() => setOpenOutcome(null)}
       />
     </section>
   );
