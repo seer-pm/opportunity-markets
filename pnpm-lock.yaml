@@ -1004,8 +1004,8 @@ packages:
       viem: '>=2.0.0'
       wagmi: '>=2.0.0'
 
-  '@seer-pm/lens@1.6.0':
-    resolution: {integrity: sha512-nyFDW49K9PmcQ50vUUVr4nk2d69NNC/CELi8yjplExuOa2x5OQbb2d7/n7eDkytWU2deJmvfJSTf0169izFZIA==}
+  '@seer-pm/lens@1.6.1':
+    resolution: {integrity: sha512-4Uq8Ue/6P9sfhHrlESgXoY01ypA5/dyly+9erJyk3i7a6FwNQYfLeCGg/pE0MxCk1JP07QGHetpS1tHcmIY+RQ==}
     peerDependencies:
       viem: ^2.0.0
     peerDependenciesMeta:
@@ -3644,7 +3644,7 @@ snapshots:
       viem: 2.47.1(typescript@5.9.3)
       wagmi: 3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3))
 
-  '@seer-pm/lens@1.6.0(viem@2.47.1(typescript@5.9.3))':
+  '@seer-pm/lens@1.6.1(viem@2.47.1(typescript@5.9.3))':
     optionalDependencies:
       viem: 2.47.1(typescript@5.9.3)
 
@@ -3659,7 +3659,7 @@ snapshots:
 
   '@seer-pm/sdk@0.0.21(@wagmi/core@3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3)))(hardhat@2.29.1(supports-color@8.1.1)(typescript@5.9.3))(viem@2.47.1(typescript@5.9.3))(wagmi@3.5.0(@tanstack/query-core@5.90.20)(@tanstack/react-query@5.90.21(react@18.3.1))(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(viem@2.47.1(typescript@5.9.3)))':
     dependencies:
-      '@seer-pm/lens': 1.6.0(viem@2.47.1(typescript@5.9.3))
+      '@seer-pm/lens': 1.6.1(viem@2.47.1(typescript@5.9.3))
       '@uniswap/v3-sdk': 3.29.1(hardhat@2.29.1(supports-color@8.1.1)(typescript@5.9.3))
       '@wagmi/core': 3.4.0(@tanstack/query-core@5.90.20)(@types/react@18.3.28)(ox@0.14.0(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)(use-sync-external-store@1.4.0(react@18.3.1))(viem@2.47.1(typescript@5.9.3))
       graphql: 16.11.0
