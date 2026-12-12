@@ -100,7 +100,8 @@ function OutcomeCard({
 }: OutcomeCardProps) {
   const { address: account } = useAccount();
 
-  const percent = Number(odds);
+  // Pools whose liquidity was removed have no odds; show their last price as "N%+".
+  const percent = Number.isFinite(odds) ? odds : (oddsCap ?? NaN);
   const balanceFormatted = account
     ? Number(formatUnits(balance, WRAPPED_OUTCOME_TOKEN_DECIMALS)).toFixed(2)
     : '0.00';
