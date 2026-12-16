@@ -29,6 +29,7 @@ import {
 } from '@seer-pm/react';
 import { ConnectKitButton } from 'connectkit';
 import { useMintToCover } from '../hooks/useMintToCover';
+import { usePriceAfterTrade } from '../hooks/usePriceAfterTrade';
 import { useSmartWalletPreference } from '../hooks/useSmartWalletPreference';
 import type { ChainedMarketData } from '../lib/chainedMarket';
 import { toastifyTx } from '../lib/toastify';
@@ -573,6 +574,23 @@ export function SwapWidget({
       ? `${avgPrice.toFixed(4)} ${selectedCollateral?.symbol ?? ''}`
       : '—';
 
+  // Outcome tokens that cross the pool: received when buying, sold when selling.
+  const priceAfter = usePriceAfterTrade(
+    market,
+    outcomeToken?.address,
+    mode,
+    avgPrice != null ? (mode === 'buy' ? amountOut : amountIn) : 0
+  );
+  // The pool prices the outcome in the market's collateral, whatever the user pays with.
+  const poolCollateralSymbol =
+    collateralOptions.find((token) =>
+      isAddressEqual(token.address, market.collateralToken)
+    )?.symbol ?? '';
+  const priceAfterDisplay =
+    priceAfter != null
+      ? `${priceAfter.toFixed(4)} ${poolCollateralSymbol}`
+      : '—';
+
   const mapTokenToIndex = React.useCallback(
     (token: Token): number => {
       const addr = token.address.toLowerCase();
@@ -877,6 +895,12 @@ export function SwapWidget({
             <span className={labelClass}>Avg price</span>
             <span className="font-mono text-sm font-semibold text-paper">
               {avgPriceDisplay}
+            </span>
+          </div>
+          <div className="flex justify-between gap-3">
+            <span className={labelClass}>Price after</span>
+            <span className="font-mono text-sm font-semibold text-paper">
+              {priceAfterDisplay}
             </span>
           </div>
           <div className="flex justify-between gap-3">

@@ -34,7 +34,7 @@ const TICKS_QUERY = `
   }
 `;
 
-async function fetchTicksByPool(
+export async function fetchTicksByPool(
   chainId: SupportedChain,
   poolIds: string[]
 ): Promise<Record<string, Tick[]>> {
